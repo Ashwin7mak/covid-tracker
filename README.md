@@ -1,68 +1,116 @@
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-## Available Scripts
+# 🦠 COVID-19 Tracker
 
-In the project directory, you can run:
+An interactive COVID-19 data visualization dashboard built
+with React, React Hooks, Material UI, and Leaflet.
 
-### `yarn start`
+The application integrates the disease.sh REST API to
+visualize global and country-specific COVID-19 statistics
+through interactive maps, statistical cards, and data tables.
 
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## 🚀 Live Demo
 
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
+**[Launch COVID-19 Tracker](https://covid-tracker-893a9.web.app/)**
 
-### `yarn test`
+Hosted on Firebase Hosting.
 
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ✨ Features
 
-### `yarn build`
+- Global and country-specific COVID-19 statistics.
+- Interactive geographical data visualization.
+- Country selection with dynamic data fetching.
+- Confirmed cases, recovered cases, and death statistics.
+- Country-wise statistics sorted by confirmed cases.
+- Interactive map with dynamic geographical markers.
+- Reusable React components.
+- Responsive dashboard design.
 
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🛠️ Technology Stack
 
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
+- **Frontend:** React.js, JavaScript (ES6+), HTML5, CSS3
+- **State Management:** React Hooks (useState, useEffect)
+- **UI Framework:** Material UI
+- **Data Visualization:** Leaflet, React Leaflet
+- **API Integration:** REST API, Fetch API, disease.sh
+- **Number Formatting:** Numeral.js
+- **Build Tool:** Create React App
+- **Deployment:** Firebase Hosting
+- **Version Control:** Git, GitHub
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🏗️ Application Architecture
 
-### `yarn eject`
+The application follows a component-based architecture
+with separation of concerns:
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+- **App:** Centralized state management and API integration.
+- **InfoBox:** Reusable statistical summary cards.
+- **Map:** Interactive geographical data visualization.
+- **InfoTable:** Country-specific statistical data presentation.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+React Hooks manage application state, component lifecycle,
+and asynchronous data fetching.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## 🔌 API Integration
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+The application consumes the disease.sh COVID-19 REST API.
 
-## Learn More
+### API Endpoints
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Endpoint | Description |
+| --- | --- |
+| /v3/covid-19/all | Global statistics |
+| /v3/covid-19/countries | Country-wise statistics |
+| /v3/covid-19/countries/{country} | Selected country data |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+API documentation: https://disease.sh/
 
-### Code Splitting
+## 💻 Getting Started
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+### Clone the repository
 
-### Analyzing the Bundle Size
+```bash
+git clone https://github.com/Ashwin7mak/covid-tracker.git
+cd covid-tracker
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+### Install dependencies
 
-### Making a Progressive Web App
+```bash
+npm ci
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
+### Start the application
 
-### Advanced Configuration
+```bash
+npm start
+```
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
+Open http://localhost:3000 in your browser.
 
-### Deployment
+## 📦 Production Build
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
+```bash
+npm run build
+```
 
-### `yarn build` fails to minify
+## 🌐 Deployment
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+The application is configured for Firebase Hosting
+with single-page application routing.
+
+```bash
+npm run build
+firebase deploy --only hosting
+```
+
+## 📌 Project Notes
+
+This project was developed to explore React Hooks,
+REST API integration, interactive data visualization,
+and cloud deployment.
+
+Data availability and freshness depend on the
+third-party COVID-19 API.
+
+The project uses legacy React dependencies and may
+require a compatible Node.js environment.
