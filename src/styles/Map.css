@@ -1,14 +1,20 @@
 .map {
-    height: 600px;
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
     margin-top: 15px;
     padding: 1rem;
     border-radius: 20px;
     background-color: white;
     box-shadow: 0 0 8px -5px rgba(0, 0, 0, 0.5);
+    display: flex;
 }
 
 .map .leaflet-container {
-    height: 100%;
+    flex: 1;
+    width: 100%;
+    height: auto;
+    min-height: 0;
 }
 
 .info-container {

@@ -10,7 +10,7 @@ function InfoBox({ title, cases, total, ...props}) {
 
                 <h2 className={ `infoBox__cases ${!props.isRed && "infoBox__cases--green"}` }>{cases}</h2>
                 
-                <Typography className="infoBox__total" color="textSecondary">{total} Total</Typography>
+                <Typography className="infoBox__total" color="textSecondary">{total}</Typography>
             </CardContent>
         </Card>
     ) 

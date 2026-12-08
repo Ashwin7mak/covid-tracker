@@ -13,8 +13,11 @@ function App() {
   const [country, setCountry] = useState("worldwide");
   const [countryInfo, setCountryInfo] = useState({});
   const [tableData, setTableData] = useState([]);
-  const [mapCenter, setMapCenter] = useState({ lat: 34.80746, lng: -40.4796 });
-  const [mapZoom, setMapZoom] = useState(3);
+  const [mapCenter, setMapCenter] = useState({
+      lat: 20,
+      lng: 0
+  });
+  const [mapZoom, setMapZoom] = useState(2);
   const [mapCountries, setMapCountries] = useState([]);
   const [casesType, setCasesType] = useState("cases");
 
@@ -23,7 +26,9 @@ function App() {
   }
 
   const formatStat = (stat) => {
-    return stat ? `+${numeral(stat).format("0,0a")}` : "+0";
+    return Number.isFinite(stat)
+        ? numeral(stat).format("0,0.[0]a").toUpperCase()
+        : "N/A";
   }
 
   useEffect(() => {
@@ -57,27 +62,42 @@ function App() {
 
   /* onChange on dropdown */
   const onCountryChange = async (e) => {
-    const selectCountry = e.target.value;
+      const selectCountry = e.target.value;
 
-    const url = selectCountry === 'worldwide' 
-      ? 'https://disease.sh/v3/covid-19/all'
-      : `https://disease.sh/v3/covid-19/countries/${selectCountry}`;
+      const url = selectCountry === "worldwide"
+          ? "https://disease.sh/v3/covid-19/all"
+          : `https://disease.sh/v3/covid-19/countries/${selectCountry}`;
 
-    await fetch(url)
-      .then((response) => response.json())
-      .then((data) => {  
-        setCountry(selectCountry);
-        setCountryInfo(data);      
-        if (data && data.countryInfo && data.countryInfo.lat) {
-          setMapCenter([data.countryInfo.lat, data.countryInfo.long]);
-          setMapZoom(3); 
-        } else {
-          console.log("Noooo", mapCenter, mapZoom);
-          setMapCenter([34.80746, -40.4796]);
-          setMapZoom(3);
-        }
-      });
-  }
+      try {
+          const response = await fetch(url);
+
+          if (!response.ok) {
+              throw new Error("Unable to fetch country statistics");
+          }
+
+          const data = await response.json();
+
+          setCountry(selectCountry);
+          setCountryInfo(data);
+
+          if (
+              data.countryInfo &&
+              Number.isFinite(data.countryInfo.lat) &&
+              Number.isFinite(data.countryInfo.long)
+          ) {
+              setMapCenter([
+                  data.countryInfo.lat,
+                  data.countryInfo.long
+              ]);
+              setMapZoom(4);
+          } else {
+              setMapCenter([20, 0]);
+              setMapZoom(2);
+          }
+      } catch (error) {
+          console.error("Error fetching country data:", error);
+      }
+  };
 
   return (
     <div className="app">
@@ -85,7 +105,7 @@ function App() {
       <div className="app__left">
         {/* Header with Title + select dropdown */}
         <div className="app__header">
-          <h1>Covid-19 Tracker</h1>
+          <h1>Covid-19 Global Analytics</h1>
           <FormControl className="app__dropdown">
             <Select variant="outlined" value={country} onChange={onCountryChange}>
               <MenuItem value="worldwide">Worldwide</MenuItem>
@@ -100,30 +120,30 @@ function App() {
 
         {/* Info Box component with 3 info boxes */}
         <div className="app__stats">
-          <InfoBox 
-            isRed
-            title="Coronavirus Cases" 
-            onClick={(e) => setCasesType('cases')}
-            active={casesType === "cases"}
-            cases={formatStat(countryInfo.todayCases)} 
-            total={formatStat(countryInfo.cases)} 
+          <InfoBox
+              isRed
+              title="Confirmed Cases"
+              onClick={() => setCasesType("cases")}
+              active={casesType === "cases"}
+              cases={formatStat(countryInfo.cases)}
+              total="Cumulative reported"
           />
 
-          <InfoBox 
-            title="Recovered Cases" 
-            onClick={(e) => setCasesType('recovered')}
-            active={casesType === "recovered"}
-            cases={formatStat(countryInfo.todayRecovered)} 
-            total={formatStat(countryInfo.recovered)} 
+          <InfoBox
+              title="Recovered Cases"
+              onClick={() => setCasesType("recovered")}
+              active={casesType === "recovered"}
+              cases={formatStat(countryInfo.recovered)}
+              total="Cumulative reported"
           />
 
-          <InfoBox 
-            isRed
-            title="Deaths" 
-            onClick={(e) => setCasesType('deaths')}
-            active={casesType === "deaths"}
-            cases={formatStat(countryInfo.todayDeaths)} 
-            total={formatStat(countryInfo.deaths)} 
+          <InfoBox
+              isRed
+              title="Total Deaths"
+              onClick={() => setCasesType("deaths")}
+              active={casesType === "deaths"}
+              cases={formatStat(countryInfo.deaths)}
+              total="Cumulative reported"
           />
         </div>
 
@@ -136,7 +156,7 @@ function App() {
       {/* Table component with countries and cases*/}
       <Card className="app__right">
         <CardContent>
-          <h2 className="table__header">Live Cases by Country</h2>
+          <h2 className="table__header">COVID-19 Cases by Country</h2>
           <InfoTable countries={tableData} />
         </CardContent>
       </Card>

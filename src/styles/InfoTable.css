@@ -1,7 +1,8 @@
 .table {
     margin-top: 20px;
-    height: 775px;
-    overflow-y: scroll;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     color: #6a5d5d;
 }
 
@@ -17,4 +18,11 @@
 
 .table tr:nth-of-type(even) {
     background-color: #f3f2f8;
+}
+
+@media (max-width: 990px) {
+    .table {
+        height: 500px;
+        flex: none;
+    }
 }

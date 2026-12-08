@@ -8,7 +8,7 @@ function InfoTable({ countries }) {
     return (
         <div className="table">
             <TableContainer>
-                <Table>
+                <Table stickyHeader>
                     <TableHead>
                         <TableRow>
                             <TableCell>Countries</TableCell>
